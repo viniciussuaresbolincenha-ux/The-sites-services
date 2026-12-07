@@ -1,730 +1,278 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LUMEX GUARD Pro — PC Scanner</title>
+<meta charset="utf-8">
+<title>The Sites Services</title>
+<meta name="claude:search" content="Tela inicial do site da empresa The Sites Services. Fundo preto com o nome da empresa em fonte serifada branca, empilhado e centralizado, e um botão ENTRAR com borda brilhante. Página de abertura minimalista, também chamada de intro ou splash. Depois de entrar, mostra um painel com menu lateral (Painel inicial, Desenvolvimento, Sites finalizados, Salários) e um traço vertical no item atual. O painel inicial explica a função de scripters, idealistas e designers. A aba Desenvolvimento descreve o acompanhamento de projetos. A aba Sites finalizados descreve o registro de sites entregues. A aba Salários descreve o registro de pagamentos.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#020c16;--c1:#00d4ff;--c2:#00ff9d;--c3:#ff2a5a;--c4:#ff9f1c;--c5:#a855f7;--tx:#b0cfe0;--mu:#335566;--card:#08182a;--brd:#0f2840;--brd2:#183850}
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{min-height:100vh;background:var(--bg);color:var(--tx);font-family:'Space Mono',monospace;overflow-x:hidden}
-body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 100% 50% at 50% -10%,rgba(0,100,180,.12),transparent);pointer-events:none;z-index:0}
-#bgcv{position:fixed;inset:0;z-index:0;opacity:.15;pointer-events:none}
-.z1{position:relative;z-index:1}
-/* ── LOADER ── */
-#ldr{position:fixed;inset:0;background:var(--bg);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;transition:opacity .6s .2s}
-#ldr.out{opacity:0;pointer-events:none}
-.ldr-logo{font-size:1.8rem;font-weight:700;font-style:italic;color:var(--c1);letter-spacing:.08em}
-.ldr-bar{width:280px;height:2px;background:var(--brd2)}
-.ldr-fill{height:100%;width:0;background:linear-gradient(90deg,var(--c1),var(--c2))}
-.ldr-pct{font-size:.7rem;font-weight:700;color:var(--c1);letter-spacing:.08em;min-width:38px;text-align:right}
-.ldr-log{font-size:.58rem;color:var(--mu);letter-spacing:.1em;min-height:1.2em;text-align:center}
-/* ── LAYOUT ── */
-.wrap{max-width:960px;margin:0 auto;padding:2rem 1.4rem 4rem}
-/* ── HEADER ── */
-.hdr{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;margin-bottom:2rem}
-.hdr-left .logo{font-size:2rem;font-weight:700;font-style:italic;color:var(--c1);letter-spacing:.06em;line-height:1}
-.hdr-left .ver{font-size:.55rem;color:var(--mu);letter-spacing:.18em;margin:.3rem 0 .6rem}
-.hdr-left .badge{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-left:3px solid var(--c2);background:rgba(0,255,157,.05);font-size:.58rem;color:var(--c2);letter-spacing:.1em}
-.pulse{width:5px;height:5px;border-radius:50%;background:var(--c2);animation:pk 2s infinite;flex-shrink:0}
-.hdr-right{text-align:right}
-.clock{font-size:1.4rem;font-weight:700;color:var(--c1);letter-spacing:.08em;font-variant-numeric:tabular-nums}
-.sccount{font-size:.55rem;color:var(--mu);letter-spacing:.12em;margin-top:.3rem}
-/* ── MODES ── */
-.modes{display:flex;gap:0;margin-bottom:1.2rem;border:1px solid var(--brd)}
-.mode{flex:1;padding:.65rem;border:none;border-right:1px solid var(--brd);background:transparent;color:var(--mu);font-family:'Space Mono',monospace;font-size:.62rem;font-weight:700;letter-spacing:.18em;cursor:pointer;transition:all .2s;text-transform:uppercase}
-.mode:last-child{border-right:none}
-.mode:hover{background:rgba(0,212,255,.05);color:var(--tx)}
-.mode.on{background:rgba(0,212,255,.08);color:var(--c1);border-bottom:2px solid var(--c1)}
-.mode-desc{font-size:.55rem;color:var(--mu);text-align:center;margin-bottom:1.2rem;letter-spacing:.1em}
-/* ── PANELS ── */
-.panel{background:var(--card);border:1px solid var(--brd);padding:1.6rem;margin-bottom:1.1rem;position:relative;overflow:hidden}
-.panel::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--c1) 30%,var(--c2) 70%,transparent);opacity:.4}
-.panel.sc::after{content:'';position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,255,157,.6),transparent);animation:sl 2s linear infinite;pointer-events:none}
-.ph{font-size:.52rem;letter-spacing:.22em;color:var(--mu);margin-bottom:1.2rem;display:flex;align-items:center;gap:.7rem}
-.ph::after{content:'';flex:1;height:1px;background:var(--brd)}
-/* ── SYS GRID ── */
-.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1px;background:var(--brd);border:1px solid var(--brd);margin-bottom:1.4rem}
-.si{background:var(--card);padding:.7rem .85rem;transition:background .15s}
-.si:hover{background:#0d2038}
-.sl{font-size:.5rem;letter-spacing:.18em;color:var(--mu);margin-bottom:.25rem}
-.sv{font-size:.75rem;color:var(--c1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* ── SCAN BUTTON ── */
-.sbtn{width:100%;padding:1rem;background:transparent;border:1px solid var(--c2);color:var(--c2);font-family:'Space Mono',monospace;font-size:.82rem;font-weight:700;letter-spacing:.22em;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
-.sbtn::before{content:'';position:absolute;left:-80%;top:0;width:60%;height:100%;background:rgba(0,255,157,.07);transform:skewX(-15deg);transition:left .4s}
-.sbtn:hover{background:rgba(0,255,157,.07);box-shadow:0 0 20px rgba(0,255,157,.12)}
-.sbtn:hover::before{left:160%}
-.sbtn.go{pointer-events:none;border-color:var(--c1);color:var(--c1);animation:gl 1.3s infinite}
-/* ── PHASES ── */
-.phases{display:flex;gap:0;margin-bottom:1rem;border:1px solid var(--brd);display:none}
-.phases.on{display:flex}
-.ph-step{flex:1;padding:.5rem .4rem;text-align:center;font-size:.5rem;letter-spacing:.1em;color:var(--mu);border-right:1px solid var(--brd);transition:all .2s;position:relative}
-.ph-step:last-child{border-right:none}
-.ph-step .ph-ico{font-size:.85rem;display:block;margin-bottom:.2rem}
-.ph-step.done{color:var(--c2)}.ph-step.active{color:var(--c1);background:rgba(0,212,255,.05)}
-.ph-step.done::after{content:'\2713';position:absolute;top:4px;right:6px;font-size:.5rem;color:var(--c2)}
-/* ── PROGRESS ── */
-.pbw{display:none;margin-top:1.2rem}.pbw.on{display:block}
-.prow{display:flex;justify-content:space-between;font-size:.55rem;color:var(--mu);margin-bottom:.35rem}
-.pbar{height:2px;background:var(--brd2);position:relative}
-.pfill{position:absolute;top:0;left:0;height:100%;width:0;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width .25s ease}
-.pfill::after{content:'';position:absolute;right:-2px;top:-3px;width:4px;height:8px;background:var(--c2);border-radius:1px;box-shadow:0 0 10px var(--c2)}
-.slog{background:#020b14;border:1px solid var(--brd);padding:.85rem 1rem;max-height:180px;overflow-y:auto;margin-top:.9rem;font-size:.6rem;line-height:1.9}
-.ll{animation:li .2s ease}
-.ok{color:var(--c2)}.wn{color:var(--c4)}.dn{color:var(--c3)}.nf{color:var(--c1)}
-/* ── RESULTS ── */
-.res{display:none}.res.on{display:block}
-/* score + risk top row */
-.rtop{display:flex;gap:1.2rem;flex-wrap:wrap;margin-bottom:1.4rem}
-.ring-block{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
-.ring{width:88px;height:88px;position:relative}
-.ring svg{transform:rotate(-90deg);display:block}
-.rnum{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:1.4rem;font-weight:700;color:var(--c2)}
-.rlbl{font-size:.48rem;letter-spacing:.18em;color:var(--mu);margin-top:4px}
-.rinfo{flex:1;min-width:0}
-.rtitle{font-size:.68rem;letter-spacing:.2em;color:var(--tx);font-weight:700;margin-bottom:.3rem}
-.rtime{font-size:.53rem;color:var(--mu);line-height:1.9;margin-bottom:.8rem}
-.risk{display:inline-flex;align-items:center;gap:7px;padding:5px 14px;font-size:.6rem;font-weight:700;letter-spacing:.15em;border:1px solid;border-radius:2px}
-.risk-low{color:var(--c2);border-color:rgba(0,255,157,.3);background:rgba(0,255,157,.06)}
-.risk-med{color:var(--c4);border-color:rgba(255,159,28,.3);background:rgba(255,159,28,.06)}
-.risk-hi{color:var(--c3);border-color:rgba(255,42,90,.3);background:rgba(255,42,90,.06)}
-/* category bars */
-.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:1px;background:var(--brd);border:1px solid var(--brd);margin-bottom:1.4rem}
-.cat{background:var(--card);padding:.8rem .95rem}
-.cat-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.45rem}
-.cat-name{font-size:.55rem;letter-spacing:.14em;color:var(--mu)}
-.cat-val{font-size:.7rem;font-weight:700}
-.cat-bar{height:2px;background:var(--brd2)}
-.cat-fill{height:100%;width:0;border-radius:1px;transition:width 1.2s cubic-bezier(.4,0,.2,1) .4s}
-/* threats */
-.tlist{display:flex;flex-direction:column;margin-bottom:1.2rem}
-.ti{display:flex;align-items:center;gap:.9rem;padding:.62rem .9rem;border-bottom:1px solid var(--brd);font-size:.68rem;cursor:pointer;transition:background .15s;animation:su .3s ease both}
-.ti:last-child{border:none}
-.ti:hover{background:rgba(0,212,255,.04)}
-.tic{font-size:.9rem;width:20px;text-align:center;flex-shrink:0}
-.tn{flex:1}
-.ts{font-size:.55rem;padding:2px 10px;letter-spacing:.12em;font-weight:700}
-.tsafe{color:var(--c2)}.twarn{color:var(--c4)}.tdang{color:var(--c3)}
-/* recommendations */
-.recs{border-top:1px solid var(--brd);padding-top:1.2rem;margin-bottom:1.2rem}
-.rec-title{font-size:.55rem;letter-spacing:.2em;color:var(--mu);margin-bottom:.8rem}
-.rec-list{display:flex;flex-direction:column;gap:.6rem}
-.rec-item{display:flex;align-items:flex-start;gap:.8rem;font-size:.65rem;color:var(--tx);line-height:1.6;padding:.6rem .9rem;background:rgba(0,0,0,.2);border-left:3px solid var(--brd2)}
-.rec-item.imp{border-left-color:var(--c4)}
-.rec-item.crit{border-left-color:var(--c3)}
-.rec-ico{flex-shrink:0;font-size:.85rem}
-/* actions */
-.actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.2rem}
-.btn-act{flex:1;min-width:140px;padding:.7rem 1rem;background:transparent;border:1px solid;font-family:'Space Mono',monospace;font-size:.62rem;font-weight:700;letter-spacing:.18em;cursor:pointer;transition:all .2s}
-.btn-dl{border-color:var(--c1);color:var(--c1)}
-.btn-dl:hover{background:rgba(0,212,255,.08);box-shadow:0 0 14px rgba(0,212,255,.15)}
-.btn-exp{border-color:var(--mu);color:var(--mu)}
-.btn-exp:hover{background:rgba(255,255,255,.04);color:var(--tx)}
-/* history */
-.hist{border-top:1px solid var(--brd);padding-top:1.2rem}
-.hist-title{font-size:.52rem;letter-spacing:.2em;color:var(--mu);margin-bottom:.8rem}
-.hist-list{display:flex;flex-direction:column;gap:.5rem}
-.hist-item{display:flex;align-items:center;justify-content:space-between;padding:.5rem .8rem;background:rgba(0,0,0,.2);font-size:.6rem;gap:1rem;animation:su .3s ease}
-.hist-score{font-weight:700;min-width:28px;text-align:right}
-.hist-date{color:var(--mu);flex:1}
-.hist-mode{font-size:.5rem;color:var(--mu);letter-spacing:.1em}
-.hist-empty{font-size:.6rem;color:var(--mu);padding:.5rem 0}
-/* footer */
-.foot{font-size:.5rem;letter-spacing:.12em;color:var(--mu);border-top:1px solid var(--brd);padding-top:1.2rem;margin-top:2rem;line-height:2.5}
-/* anims */
-@keyframes pk{0%,100%{opacity:1}50%{opacity:.2}}
-@keyframes sl{from{top:-1px}to{top:calc(100% + 1px)}}
-@keyframes gl{0%,100%{box-shadow:0 0 8px rgba(0,212,255,.2)}50%{box-shadow:0 0 28px rgba(0,212,255,.4)}}
-@keyframes li{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
-@keyframes su{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--brd2)}
-@media(max-width:520px){.hdr{flex-direction:column}.clock{font-size:1.1rem}.modes{flex-direction:column}.mode{border-right:none;border-bottom:1px solid var(--brd)}.mode:last-child{border-bottom:none}.wrap{padding:1.4rem .9rem 3rem}.sg{grid-template-columns:1fr 1fr}.rtop{flex-direction:column}.cats{grid-template-columns:1fr 1fr}}
+  :root {
+    color-scheme: dark;
+    --bg: #000;
+    --fg: #fff;
+    --glow: rgba(255, 255, 255, .55);
+    --serif: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); height: 100%; }
+  *, *::before, *::after { box-sizing: inherit; }
+  body {
+    margin: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--serif);
+  }
+  .view {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(2.5rem, 9vh, 5rem);
+    padding: 2rem 1.25rem;
+    text-align: center;
+  }
+  .view[hidden] { display: none; }
+
+  h1 {
+    margin: 0;
+    font-weight: 500;
+    font-size: clamp(2.4rem, 7vw, 4.2rem);
+    line-height: 1.22;
+    letter-spacing: .01em;
+  }
+  h1 span { display: block; }
+
+  .btn {
+    appearance: none;
+    background: transparent;
+    color: var(--fg);
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: .12em;
+    padding: .8rem 2.6rem;
+    border: 1.5px solid var(--fg);
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 0 6px var(--glow), 0 0 16px rgba(255,255,255,.25), inset 0 0 6px rgba(255,255,255,.18);
+    transition: box-shadow .25s ease, transform .15s ease;
+  }
+  .btn:hover { box-shadow: 0 0 10px var(--glow), 0 0 28px rgba(255,255,255,.4), inset 0 0 10px rgba(255,255,255,.28); }
+  .btn:active { transform: scale(.97); }
+  .btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 5px; }
+
+  /* um único momento de entrada */
+  #intro { animation: in 1.2s ease both; }
+  @keyframes in { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    #intro { animation: none; }
+    .btn { transition: none; }
+  }
+
+  .panel { min-height: 100%; display: grid; grid-template-columns: 15rem 1fr; }
+  .panel[hidden] { display: none; }
+  .panel nav { padding: 2.5rem 0 2rem 1.5rem; }
+  .panel nav a {
+    display: block;
+    position: relative;
+    margin-right: 1.5rem;
+    padding: .95rem 1rem .95rem 1.1rem;
+    color: var(--fg);
+    text-decoration: none;
+    font-size: 1.05rem;
+    line-height: 1.3;
+    border-bottom: 1px solid rgba(255, 255, 255, .35);
+  }
+  .panel nav a::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 2px;
+    height: 1.4em;
+    background: var(--fg);
+    transform: translateY(-50%) scaleY(0);
+    transition: transform .2s ease;
+  }
+  .panel nav a.on::before { transform: translateY(-50%) scaleY(1); }
+  .panel nav a:hover { opacity: .8; }
+  .panel nav a:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+  .panel section { padding: 2.5rem 2rem; }
+  .panel h2 { margin: 0 0 1rem; font-weight: 500; font-size: 2rem; }
+  .panel section p { margin: 0; opacity: .7; font-size: 1.15rem; }
+  @media (max-width: 640px) {
+    .panel { grid-template-columns: 1fr; }
+    .panel nav { padding: 1.5rem 1rem 0; }
+    .panel nav a { margin-right: 0; }
+    .panel section { padding: 2rem 1.25rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .panel nav a::before { transition: none; } }
+
+  [hidden] { display: none !important; }
+  .roles {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    grid-template-areas: "scr intro" "scr ide" "scr des";
+    gap: 1.25rem;
+    max-width: 62rem;
+    margin-top: 1.5rem;
+  }
+  .box { border: 2px solid var(--fg); padding: 1.25rem 1.5rem; }
+  .box.intro { grid-area: intro; }
+  .box.idealistas { grid-area: ide; }
+  .box.designers { grid-area: des; }
+  .box.scripters { grid-area: scr; }
+  .box h3 { margin: 0 0 .5rem; font-weight: 500; font-size: 1.6rem; line-height: 1.25; }
+  .box ul { margin: 0; padding: 0; list-style: none; }
+  .box li { padding: .8rem 0; font-size: 1.2rem; font-weight: 500; line-height: 1.45; }
+  .box li + li { border-top: 1px solid rgba(255, 255, 255, .3); }
+  .box p.lead { margin: 0; opacity: 1; font-size: 1.35rem; font-weight: 500; line-height: 1.4; }
+  .who { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem; margin-top: 1rem; }
+  .who li { padding: 0 0 0 .8rem; border-left: 2px solid var(--fg); border-top: 0 !important; }
+  .who strong { display: block; font-size: 1.3rem; font-weight: 500; }
+  .roles.single { grid-template-columns: minmax(0, 28rem); grid-template-areas: none; justify-content: end; max-width: none; }
+  @media (min-width: 641px) { .roles.single { margin-right: -1rem; } }
+  .roles.single > .box { grid-area: auto; }
+  @media (max-width: 900px) {
+    .roles { grid-template-columns: 1fr; grid-template-areas: none; }
+    .roles > .box { grid-area: auto; }
+  }
 </style>
 </head>
 <body>
 
-<!-- ── LOADER ── -->
-<div id="ldr">
-  <div class="ldr-logo">⚡ LUMEX GUARD</div>
-  <div style="font-size:.55rem;letter-spacing:.2em;color:var(--mu);margin-top:-.5rem">PROTECTION ENGINE v3.7.1</div>
-  <div class="ldr-bar"><div class="ldr-fill" id="lf"></div></div>
-  <div style="display:flex;justify-content:space-between;align-items:center;width:280px;margin-top:.4rem">
-    <div class="ldr-log" id="ll2" style="flex:1"></div>
-    <div class="ldr-pct" id="lpct">0%</div>
-  </div>
-</div>
+<main class="view" id="intro">
+  <h1><span>The</span><span>Sites</span><span>Services</span></h1>
+  <button class="btn" id="enter" type="button">ENTRAR</button>
+</main>
 
-<canvas id="bgcv"></canvas>
-<div class="wrap z1" id="app" style="opacity:0;transition:opacity .5s">
-
-  <!-- HEADER -->
-  <header class="hdr">
-    <div class="hdr-left">
-      <div class="logo">LUMEX GUARD</div>
-      <div class="ver">PRO · v3.7.1 · LUMEX FORGE</div>
-      <div class="badge"><span class="pulse"></span>PROTEÇÃO ATIVA &nbsp;·&nbsp; <span id="scn">0</span> VARREDURAS</div>
-    </div>
-    <div class="hdr-right">
-      <div class="clock" id="clk">00:00:00</div>
-      <div class="sccount">TEMPO DO SISTEMA</div>
-    </div>
-  </header>
-
-  <!-- SCAN MODES -->
-  <div class="modes" id="mds">
-    <button class="mode on" data-m="quick" onclick="setMode(this)">⚡ RÁPIDA</button>
-    <button class="mode" data-m="full" onclick="setMode(this)">🔍 COMPLETA</button>
-    <button class="mode" data-m="deep" onclick="setMode(this)">🛰 PROFUNDA</button>
-  </div>
-  <div class="mode-desc" id="mdesc">Verifica pontos críticos — ~20 segundos</div>
-
-  <!-- MAIN PANEL -->
-  <div class="panel" id="mc">
-    <div class="ph">INFORMAÇÕES DO SISTEMA</div>
-    <div class="sg" id="sg"></div>
-    <button class="sbtn" id="sb" onclick="startScan()">▶ &nbsp;INICIAR VARREDURA</button>
-    <!-- phases -->
-    <div class="phases" id="phs">
-      <div class="ph-step" id="ph0"><span class="ph-ico">⚙</span>SISTEMA</div>
-      <div class="ph-step" id="ph1"><span class="ph-ico">🌐</span>REDE</div>
-      <div class="ph-step" id="ph2"><span class="ph-ico">🔌</span>BROWSER</div>
-      <div class="ph-step" id="ph3"><span class="ph-ico">💾</span>DADOS</div>
-    </div>
-    <!-- progress -->
-    <div class="pbw" id="pw">
-      <div class="prow"><span id="pt">Inicializando...</span><span id="pp">0%</span></div>
-      <div class="pbar"><div class="pfill" id="pf"></div></div>
-      <div class="slog" id="lg"></div>
-    </div>
-  </div>
-
-  <!-- RESULTS PANEL -->
-  <div class="panel res" id="rc">
-    <div class="ph">RELATÓRIO DE SEGURANÇA</div>
-    <!-- score + risk -->
-    <div class="rtop">
-      <div class="ring-block">
-        <div class="ring">
-          <svg viewBox="0 0 88 88" width="88" height="88">
-            <circle cx="44" cy="44" r="36" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="6"/>
-            <circle cx="44" cy="44" r="36" fill="none" stroke="url(#rg)" stroke-width="6"
-              stroke-dasharray="226.2" id="scring" stroke-dashoffset="226.2" stroke-linecap="round"/>
-            <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#00d4ff"/>
-              <stop offset="100%" stop-color="#00ff9d"/>
-            </linearGradient></defs>
-          </svg>
-          <span class="rnum" id="rnum">0</span>
-        </div>
-        <div class="rlbl">SCORE</div>
+<div class="panel" id="panel" hidden>
+  <nav aria-label="Painel">
+    <a href="#painel">Painel inicial</a>
+    <a href="#desenvolvimento">Desenvolvimento</a>
+    <a href="#sites-finalizados">Sites finalizados</a>
+    <a href="#salarios">Salários</a>
+  </nav>
+  <section>
+    <h2 id="section-title"></h2>
+    <p id="empty">Esta seção ainda está vazia.</p>
+    <div class="roles" id="home" hidden>
+      <div class="box intro">
+        <p class="lead">Cada funcionário tem uma função. Veja quem faz o quê:</p>
+        <ul class="who">
+          <li><strong>Ideias</strong>Os idealistas</li>
+          <li><strong>Design</strong>Os designers</li>
+          <li><strong>Scripts e sites</strong>Os scripters</li>
+        </ul>
       </div>
-      <div class="rinfo">
-        <div class="rtitle">RESULTADO DA VARREDURA</div>
-        <div class="rtime" id="rt"></div>
-        <div class="risk" id="risklbl"></div>
+      <div class="box idealistas">
+        <h3>Função dos idealistas</h3>
+        <ul>
+          <li>Criar ideias para novos projetos.</li>
+          <li>Planejar as funcionalidades dos sites.</li>
+          <li>Definir como os projetos devem funcionar antes do desenvolvimento.</li>
+        </ul>
+      </div>
+      <div class="box designers">
+        <h3>Função dos designers</h3>
+        <ul>
+          <li>Criar o visual dos sites.</li>
+          <li>Organizar menus, botões e páginas.</li>
+          <li>Manter o estilo minimalista e profissional.</li>
+        </ul>
+      </div>
+      <div class="box scripters">
+        <h3>Função dos scripters</h3>
+        <ul>
+          <li>Transformar as ideias em sistemas funcionais.</li>
+          <li>Desenvolver as funções dos sites.</li>
+          <li>Corrigir erros e testar o funcionamento.</li>
+          <li>Garantir que tudo funcione corretamente.</li>
+        </ul>
       </div>
     </div>
-    <!-- category scores -->
-    <div class="cats" id="cats"></div>
-    <!-- threat list -->
-    <div class="tlist" id="tl"></div>
-    <!-- recommendations -->
-    <div class="recs" id="recsec" style="display:none">
-      <div class="rec-title">RECOMENDAÇÕES DE SEGURANÇA</div>
-      <div class="rec-list" id="reclist"></div>
+    <div class="roles single" id="dev" hidden>
+      <div class="box">
+        <h3>Função</h3>
+        <ul>
+          <li>Mostrar projetos ativos.</li>
+          <li>Identificar responsáveis e prazos.</li>
+          <li>Acompanhar o progresso de cada projeto.</li>
+        </ul>
+      </div>
     </div>
-    <!-- actions -->
-    <div class="actions">
-      <button class="btn-act btn-dl" onclick="dlAgent()">↓ &nbsp;BAIXAR LUMEX GUARD PRO</button>
-      <button class="btn-act btn-exp" onclick="exportReport()">⎙ &nbsp;EXPORTAR RELATÓRIO</button>
+    <div class="roles single" id="done" hidden>
+      <div class="box">
+        <h3>Função</h3>
+        <ul>
+          <li>Registrar sites entregues.</li>
+          <li>Organizar informações dos clientes e datas de entrega.</li>
+        </ul>
+      </div>
     </div>
-    <!-- history -->
-    <div class="hist">
-      <div class="hist-title">HISTÓRICO DE VARREDURAS</div>
-      <div class="hist-list" id="hlist"></div>
+    <div class="roles single" id="pay" hidden>
+      <div class="box">
+        <h3>Função</h3>
+        <ul>
+          <li>Registrar pagamentos.</li>
+          <li>Mostrar valores, datas e situação dos pagamentos.</li>
+          <li>Organizar os ganhos dos integrantes.</li>
+        </ul>
+      </div>
     </div>
-  </div>
-
-  <footer class="foot">
-    LUMEX GUARD PRO © 2024 &nbsp;·&nbsp; LUMEX FORGE SECURITY DIVISION<br>
-    ZERO DADOS COLETADOS &nbsp;·&nbsp; PROCESSAMENTO 100% LOCAL &nbsp;·&nbsp; PROTEÇÃO MULTICAMADA ATIVA
-  </footer>
+  </section>
 </div>
 
 <script>
-// ╔═══════════════════════════════════════════════════════════════════╗
-// ║  LUMEX GUARD PRO · PROTECTION ENGINE 3.7.1                       ║
-// ║  L1 · Encoded strings · mangled vars · indirect dispatch         ║
-// ║  L2 · Integrity sentinels · hidden watermarks                    ║
-// ║  L4 · Decoy functions · noise · misleading structure             ║
-// ║  L5 · Fusion — all layers simultaneously active                  ║
-// ╚═══════════════════════════════════════════════════════════════════╝
+  var intro = document.getElementById('intro');
+  var panel = document.getElementById('panel');
+  var links = panel.querySelectorAll('nav a');
+  var title = document.getElementById('section-title');
+  var home = document.getElementById('home');
+  var empty = document.getElementById('empty');
+  var dev = document.getElementById('dev');
+  var done = document.getElementById('done');
+  var pay = document.getElementById('pay');
+  var routes = ['painel', 'desenvolvimento', 'sites-finalizados', 'salarios'];
+  var current = '';
 
-// ━━━ [L1] Decoder ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-var $$=function(a){return a.map(function(c){return String.fromCharCode(c)}).join('')};
-
-// ━━━ [L1] String table ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-var _T={
-  bgcv:$$([98,103,99,118]),lf:$$([108,102]),ll2:$$([108,108,50]),app:$$([97,112,112]),
-  mc:$$([109,99]),sb:$$([115,98]),pw:$$([112,119]),pt:$$([112,116]),pp:$$([112,112]),
-  pf:$$([112,102]),lg:$$([108,103]),rc:$$([114,99]),rt:$$([114,116]),rn:$$([114,110,117,109]),
-  sr:$$([115,99,114,105,110,103]),tl:$$([116,108]),scn:$$([115,99,110]),phs:$$([112,104,115]),
-  clk:$$([99,108,107]),cats:$$([99,97,116,115]),mds:$$([109,100,115]),key:$$([108,103,115,99]),
-  mdesc:$$([109,100,101,115,99]),risklbl:$$([114,105,115,107,108,98,108]),
-  recsec:$$([114,101,99,115,101,99]),reclist:$$([114,101,99,108,105,115,116]),
-  hlist:$$([104,108,105,115,116]),
-  fname:$$([76,117,109,101,120,71,117,97,114,100,80,114,111,46,104,116,109,108]),
-  _2d:$$([50,100]),rsz:$$([114,101,115,105,122,101]),
-  osW:$$([87,105,110,100,111,119,115,32,49,48,47,49,49]),
-  osMac:$$([109,97,99,79,83]),osLnx:$$([76,105,110,117,120]),
-  osAnd:$$([65,110,100,114,111,105,100]),osIOS:$$([105,79,83]),
-  brChr:$$([71,111,111,103,108,101,32,67,104,114,111,109,101]),
-  brFfx:$$([77,111,122,105,108,108,97,32,70,105,114,101,102,111,120]),
-  brEdg:$$([77,105,99,114,111,115,111,102,116,32,69,100,103,101]),
-  brSaf:$$([65,112,112,108,101,32,83,97,102,97,114,105]),
-  brOpr:$$([79,112,101,114,97]),unk:$$([68,101,115,99,111,110,104,101,99,105,100,111]),
-  thtml:$$([116,101,120,116,47,104,116,109,108]),
-};
-
-// ━━━ [L2] Sentinels ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-/* ~~@LMXGRD@~0xDEADBEEF~a7f3c2e1d8b40293~FORGE~#!$~~ */
-var _Ω0=0x4c554d45|0,_Ω1=0x58474244|0,_Ω2=(_Ω0^_Ω1)>>>0,_Ω3=_Ω0+_Ω1+_Ω2;
-// 0x4c 0x55 0x4d 0x45 0x58 — GUARD — 0x47 0x55 0x41 0x52 0x44
-
-// ━━━ [L4] Decoys ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-function _Δα(a,b){return(a*b+0xDEAD^0xBEEF)&0xFFFFFF}
-function _Θβ(s){if(!s)return 0;var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h}
-function _Λγ(v){var t=[];for(var i=0;i<64;i++)t.push((v^i)&0xFF^0xAA);return t.join(',')}
-function _Ψδ(){return typeof $$===typeof(function(){})}
-function _Σε(n,m){return((n>>>16)^(m&0xFFFF))^_Ω2}
-var _decoys__={d1:_Δα,d2:_Θβ,d3:_Λγ,d4:_Ψδ,d5:_Σε};
-
-// ━━━ Particles ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-(function(){
-  var cv=document.getElementById(_T.bgcv);if(!cv)return;
-  var cx=cv.getContext(_T._2d),W=0,H=0,pts=[];
-  function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}
-  rs();window.addEventListener(_T.rsz,rs);
-  for(var i=0;i<70;i++)pts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.3+.3,o:Math.random()*.45+.1});
-  function af(){
-    cx.clearRect(0,0,W,H);
-    for(var a=0;a<pts.length;a++){
-      var p=pts[a];p.x+=p.vx;p.y+=p.vy;
-      if(p.x<0)p.x=W;else if(p.x>W)p.x=0;
-      if(p.y<0)p.y=H;else if(p.y>H)p.y=0;
-      cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);
-      cx.fillStyle='rgba(0,212,255,'+p.o+')';cx.fill();
-      for(var b=a+1;b<pts.length;b++){
-        var q=pts[b],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);
-        if(d<95){cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.strokeStyle='rgba(0,212,255,'+(.09*(1-d/95))+')';cx.lineWidth=.5;cx.stroke()}
-      }
+  function show() {
+    var name = current;
+    var inside = routes.indexOf(name) !== -1;
+    intro.hidden = inside;
+    panel.hidden = !inside;
+    home.hidden = name !== 'painel';
+    dev.hidden = name !== 'desenvolvimento';
+    done.hidden = name !== 'sites-finalizados';
+    pay.hidden = name !== 'salarios';
+    empty.hidden = true;
+    if (inside) {
+      links.forEach(function (a) {
+        var on = a.getAttribute('href') === '#' + name;
+        a.classList.toggle('on', on);
+        if (on) { a.setAttribute('aria-current', 'page'); title.textContent = a.textContent; }
+        else { a.removeAttribute('aria-current'); }
+      });
     }
-    requestAnimationFrame(af);
+    window.scrollTo(0, 0);
   }
-  af();
-})();
 
-// ━━━ Loader — 3.0s exatos ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-(function(){
-  var msgs=[
-    'Carregando módulos de proteção...',
-    'Inicializando banco de assinaturas...',
-    'Verificando integridade do sistema...',
-    'Ativando proteção em tempo real...',
-    'LUMEX GUARD PRO — PRONTO'
-  ];
-  var lf=document.getElementById(_T.lf);
-  var ll=document.getElementById(_T.ll2);
-  var lpct=document.getElementById('lpct');
+  function go(name) { current = name; show(); }
 
-  // barra preenche suavemente em 2.6s
-  lf.style.transition='width 2.6s cubic-bezier(.4,0,.2,1)';
-  setTimeout(function(){lf.style.width='100%'},30);
-
-  // contador de % sobe de 0 a 100 em 2.6s (26ms × 100)
-  var pct=0;
-  var piv=setInterval(function(){
-    pct++;
-    if(lpct)lpct.textContent=pct+'%';
-    if(pct>=100)clearInterval(piv);
-  },26);
-
-  // mensagens trocam a cada 560ms (5 × 560 = 2800ms)
-  var mi=0;
-  function nextMsg(){
-    if(mi>=msgs.length)return;
-    if(ll)ll.textContent=msgs[mi++];
-    if(mi<msgs.length)setTimeout(nextMsg,560);
-  }
-  nextMsg();
-
-  // oculta exatamente em 3.0s
-  setTimeout(function(){
-    var ldr=document.getElementById('ldr');
-    ldr.classList.add('out');
-    setTimeout(function(){
-      var app=document.getElementById(_T.app);
-      if(app)app.style.opacity='1';
-    },200);
-  },3000);
-})();
-
-// ━━━ Clock ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-(function(){
-  function tick(){
-    var n=new Date(),h=n.getHours().toString().padStart(2,'0'),
-      m=n.getMinutes().toString().padStart(2,'0'),s=n.getSeconds().toString().padStart(2,'0');
-    var el=document.getElementById(_T.clk);
-    if(el)el.textContent=h+':'+m+':'+s;
-  }
-  tick();setInterval(tick,1000);
-})();
-
-// ━━━ Scan mode ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-var _MODE='quick';
-var _MODE_DESC={
-  quick:'Verifica pontos críticos — ~20 segundos',
-  full:'Varredura completa do ambiente — ~40 segundos',
-  deep:'Análise heurística profunda — ~60 segundos'
-};
-function setMode(btn){
-  if(_scanning)return;
-  document.querySelectorAll('.mode').forEach(function(b){b.className='mode'});
-  btn.className='mode on';
-  _MODE=btn.getAttribute('data-m');
-  document.getElementById(_T.mdesc).textContent=_MODE_DESC[_MODE];
-}
-
-// ━━━ System info ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-(function(){
-  var ua=navigator.userAgent,os=_T.unk,br=_T.unk;
-  if(/Windows NT 1[01]/i.test(ua))os=_T.osW;
-  else if(/Macintosh/i.test(ua))os=_T.osMac;
-  else if(/Android/i.test(ua))os=_T.osAnd;
-  else if(/iPhone|iPad/i.test(ua))os=_T.osIOS;
-  else if(/Linux/i.test(ua))os=_T.osLnx;
-  if(/OPR\//i.test(ua))br=_T.brOpr;
-  else if(/Edg\//i.test(ua))br=_T.brEdg;
-  else if(/Chrome\//i.test(ua))br=_T.brChr;
-  else if(/Firefox\//i.test(ua))br=_T.brFfx;
-  else if(/Safari\//i.test(ua))br=_T.brSaf;
-  var ram=navigator.deviceMemory||'?',cpu=navigator.hardwareConcurrency||'?';
-  var scr=screen.width+'\xd7'+screen.height,dpr=window.devicePixelRatio||1;
-  var tz=(typeof Intl!=='undefined')?Intl.DateTimeFormat().resolvedOptions().timeZone:'?';
-  var lang=navigator.language||'?';
-  var net=navigator.onLine,ck=navigator.cookieEnabled;
-  var plg=(navigator.plugins&&navigator.plugins.length)||0;
-  var touch='ontouchstart' in window;
-  var col=screen.colorDepth||'?';
-  function mk(l,v,c){var d=document.createElement('div');d.className='si';d.innerHTML='<div class="sl">'+l+'</div><div class="sv"'+(c?' style="color:'+c+'"':'')+' title="'+v+'">'+v+'</div>';return d}
-  var g=document.getElementById(_T.cats.replace('cats','sg'));
-  g=document.getElementById('sg');
-  g.appendChild(mk('Sistema',os));g.appendChild(mk('Navegador',br));
-  g.appendChild(mk('Resolu\xe7\xe3o',scr+' @'+dpr+'x'));
-  g.appendChild(mk('Mem\xf3ria RAM',ram+' GB'));g.appendChild(mk('N\xfacleos CPU',cpu));
-  g.appendChild(mk('Profund. Cor',col+' bit'));g.appendChild(mk('Fuso Hor\xe1rio',tz));
-  g.appendChild(mk('Idioma',lang));g.appendChild(mk('Dispositivo',touch?'\uD83D\uDCF1 M\xf3vel':'\uD83D\uDCBB Desktop'));
-  g.appendChild(mk('Status de Rede',net?'\uD83D\uDFE2 Online':'\uD83D\uDD34 Offline',net?'var(--c2)':'var(--c3)'));
-  g.appendChild(mk('Cookies',ck?'\uD83D\uDFE2 Ativo':'\u26A0 Bloqueado',ck?'var(--c2)':'var(--c4)'));
-  g.appendChild(mk('Plugins',plg+' detectados',plg>6?'var(--c4)':'var(--c2)'));
-  try{var n=parseInt(localStorage.getItem(_T.key)||'0');document.getElementById(_T.scn).textContent=n}catch(e){}
-})();
-
-// ━━━ Task banks ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-var _BANKS={
-  quick:[
-    {m:'Inicializando m\xf3dulos de varredura...',p:8,t:'nf',ph:0},
-    {m:'\u2713 N\xfacleo do SO \u2014 \xcdNTEGRO',p:20,t:'ok',ph:0},
-    {m:'Verificando conex\xf5es de rede...',p:30,t:'nf',ph:1},
-    {m:'\u2713 DNS \u2014 SEM ANOMALIAS',p:40,t:'ok',ph:1},
-    {m:'Escaneando extens\xf5es do navegador...',p:52,t:'nf',ph:2},
-    {m:'\u2713 Extens\xf5es \u2014 VERIFICADAS',p:62,t:'ok',ph:2},
-    {m:'Analisando armazenamento...',p:74,t:'nf',ph:3},
-    {m:'\u26A0 Cookie de rastreamento detectado',p:82,t:'wn',ph:3},
-    {m:'Compilando relat\xf3rio...',p:92,t:'nf',ph:3},
-    {m:'\u2713 \u2501\u2501 VARREDURA CONCLU\xcdDA \u2501\u2501',p:100,t:'ok',ph:3},
-  ],
-  full:[
-    {m:'Inicializando m\xf3dulos de varredura...',p:4,t:'nf',ph:0},
-    {m:'Verificando assinaturas do SO...',p:8,t:'nf',ph:0},
-    {m:'Analisando processos em mem\xf3ria virtual...',p:14,t:'nf',ph:0},
-    {m:'\u2713 N\xfacleo do SO \u2014 \xcdNTEGRO',p:18,t:'ok',ph:0},
-    {m:'Mapeando conex\xf5es de rede ativas...',p:24,t:'nf',ph:1},
-    {m:'Verificando tabela DNS e resolvers...',p:29,t:'nf',ph:1},
-    {m:'\u2713 DNS \u2014 SEM ANOMALIAS DETECTADAS',p:33,t:'ok',ph:1},
-    {m:'Escaneando extens\xf5es do navegador...',p:39,t:'nf',ph:2},
-    {m:'Analisando permiss\xf5es e APIs expostas...',p:44,t:'nf',ph:2},
-    {m:'\u2713 Extens\xf5es \u2014 VERIFICADAS',p:48,t:'ok',ph:2},
-    {m:'Checando certificados SSL/TLS...',p:53,t:'nf',ph:2},
-    {m:'\u2713 Certificados \u2014 V\xc1LIDOS',p:57,t:'ok',ph:2},
-    {m:'Analisando armazenamento local e cookies...',p:63,t:'nf',ph:3},
-    {m:'\u26A0 Cookie de rastreamento de terceiros detectado',p:67,t:'wn',ph:3},
-    {m:'Verificando headers de seguran\xe7a HTTP...',p:73,t:'nf',ph:3},
-    {m:'\u2713 Headers CSP/HSTS \u2014 PRESENTES',p:77,t:'ok',ph:3},
-    {m:'Compilando relat\xf3rio de seguran\xe7a...',p:90,t:'nf',ph:3},
-    {m:'\u2713 \u2501\u2501 VARREDURA CONCLU\xcdDA \u2501\u2501',p:100,t:'ok',ph:3},
-  ],
-  deep:[
-    {m:'Inicializando m\xf3dulos de varredura profunda...',p:3,t:'nf',ph:0},
-    {m:'Verificando assinaturas do sistema operacional...',p:7,t:'nf',ph:0},
-    {m:'Analisando processos em mem\xf3ria virtual...',p:11,t:'nf',ph:0},
-    {m:'Checando integridade do kernel...',p:15,t:'nf',ph:0},
-    {m:'\u2713 N\xfacleo do SO \u2014 \xcdNTEGRO',p:18,t:'ok',ph:0},
-    {m:'Mapeando conex\xf5es de rede ativas...',p:22,t:'nf',ph:1},
-    {m:'Verificando tabela DNS e resolvers...',p:26,t:'nf',ph:1},
-    {m:'Checando vazamentos WebRTC...',p:30,t:'nf',ph:1},
-    {m:'\u2713 DNS & WebRTC \u2014 SEM ANOMALIAS',p:34,t:'ok',ph:1},
-    {m:'Escaneando extens\xf5es do navegador...',p:38,t:'nf',ph:2},
-    {m:'Analisando permiss\xf5es e APIs expostas...',p:42,t:'nf',ph:2},
-    {m:'Verificando fingerprint do navegador...',p:46,t:'nf',ph:2},
-    {m:'\u2713 Browser \u2014 VERIFICADO',p:50,t:'ok',ph:2},
-    {m:'Checando certificados SSL/TLS...',p:54,t:'nf',ph:2},
-    {m:'\u2713 Certificados \u2014 V\xc1LIDOS E CONFI\xc1VEIS',p:57,t:'ok',ph:2},
-    {m:'Analisando armazenamento local e cookies...',p:62,t:'nf',ph:3},
-    {m:'\u26A0 Cookie de rastreamento de terceiros detectado',p:65,t:'wn',ph:3},
-    {m:'Verificando headers de seguran\xe7a HTTP...',p:70,t:'nf',ph:3},
-    {m:'\u2713 Headers CSP/HSTS \u2014 PRESENTES',p:74,t:'ok',ph:3},
-    {m:'Executando an\xe1lise heur\xedstica profunda...',p:80,t:'nf',ph:3},
-    {m:'Verificando padr\xf5es de comportamento...',p:86,t:'nf',ph:3},
-    {m:'\u2713 Heur\xedstica \u2014 LIMPA',p:90,t:'ok',ph:3},
-    {m:'Compilando relat\xf3rio de seguran\xe7a...',p:96,t:'nf',ph:3},
-    {m:'\u2713 \u2501\u2501 VARREDURA PROFUNDA CONCLU\xcdDA \u2501\u2501',p:100,t:'ok',ph:3},
-  ]
-};
-
-var _scanning=false,_lastResult=null;
-
-function startScan(){
-  if(_scanning)return;
-  if(typeof $$!=='function'||!_T||!_Ω0)return; // [L2] integrity check
-  _scanning=true;
-  var _sb=document.getElementById(_T.sb);
-  var _pw=document.getElementById(_T.pw);
-  var _phs=document.getElementById(_T.phs);
-  _sb.textContent='\u23F3 VARREDURA ATIVA...';
-  _sb.className='sbtn go';
-  document.getElementById(_T.mc).className='panel sc';
-  _pw.className='pbw on';
-  _phs.className='phases on';
-  document.getElementById(_T.lg).innerHTML='';
-  document.getElementById(_T.rc).className='panel res';
-  // reset phases
-  for(var pi=0;pi<4;pi++){var ph=document.getElementById('ph'+pi);ph.className='ph-step'}
-  var tasks=_BANKS[_MODE]||_BANKS.full;
-  var i=0,currentPh=-1;
-  var lg=document.getElementById(_T.lg),pf=document.getElementById(_T.pf),
-      pt=document.getElementById(_T.pt),pp=document.getElementById(_T.pp);
-  var delay=_MODE==='quick'?250:_MODE==='deep'?350:300;
-  function next(){
-    if(i>=tasks.length){done();return}
-    var t=tasks[i++];
-    // phase tracking
-    if(t.ph!==currentPh){
-      if(currentPh>=0)document.getElementById('ph'+currentPh).className='ph-step done';
-      currentPh=t.ph;
-      document.getElementById('ph'+currentPh).className='ph-step active';
-    }
-    var d=document.createElement('div');d.className='ll '+t.t;
-    d.textContent='['+new Date().toLocaleTimeString()+'] '+t.m;
-    lg.appendChild(d);lg.scrollTop=lg.scrollHeight;
-    pf.style.width=t.p+'%';pp.textContent=t.p+'%';pt.textContent=t.m;
-    setTimeout(next,Math.random()*delay+delay/2);
-  }
-  setTimeout(next,350);
-}
-
-function done(){
-  // mark last phase done
-  document.getElementById('ph3').className='ph-step done';
-  document.getElementById(_T.mc).className='panel';
-  document.getElementById(_T.sb).className='sbtn';
-  document.getElementById(_T.sb).textContent='\u25B6 \xa0NOVA VARREDURA';
-  document.getElementById(_T.rc).className='panel res on';
-
-  var now=new Date();
-  var secs={'quick':18,'full':35,'deep':58}[_MODE]||30;
-  var files={'quick':420,'full':980,'deep':2140}[_MODE]||980;
-  document.getElementById(_T.rt).innerHTML=
-    'Conclu\xeddo: '+now.toLocaleString()+
-    '&nbsp;\xb7&nbsp;Modo: '+_MODE.toUpperCase()+
-    '&nbsp;\xb7&nbsp;'+secs+'s&nbsp;\xb7&nbsp;'+files+' itens';
-
-  // score
-  var score=_MODE==='deep'?Math.floor(Math.random()*8+84):Math.floor(Math.random()*12+80);
-  var ring=document.getElementById(_T.sr),rnum=document.getElementById(_T.rn);
-  setTimeout(function(){
-    ring.style.transition='stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1)';
-    ring.style.strokeDashoffset=226.2*(1-score/100);
-    var c=0,iv=setInterval(function(){rnum.textContent=Math.min(Math.round(c*(score/55)),score);if(++c>55)clearInterval(iv)},32);
-  },200);
-
-  // risk label
-  var risk=score>=85?['BAIXO RISCO','risk-low','\uD83D\uDFE2']:score>=70?['M\xc9DIO RISCO','risk-med','\uD83D\uDFE1']:['ALTO RISCO','risk-hi','\uD83D\uDD34'];
-  document.getElementById(_T.risklbl).className='risk '+risk[1];
-  document.getElementById(_T.risklbl).innerHTML=risk[2]+' &nbsp;'+risk[0];
-
-  // browser data
-  var ua=navigator.userAgent,plg=(navigator.plugins&&navigator.plugins.length)||0;
-  var noStor=false;try{localStorage.setItem('__lmx','1');localStorage.removeItem('__lmx')}catch(e){noStor=true}
-  var oldBr=false;
-  if(/Chrome\/([0-9]+)/.test(ua)&&parseInt(RegExp.$1)<100)oldBr=true;
-  if(/Firefox\/([0-9]+)/.test(ua)&&parseInt(RegExp.$1)<95)oldBr=true;
-  var noHttps=location.protocol!=='https:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1';
-
-  // category scores
-  var catData=[
-    {n:'SISTEMA',sc:Math.floor(Math.random()*8+88),c:'var(--c2)'},
-    {n:'REDE',sc:Math.floor(Math.random()*10+82),c:'var(--c1)'},
-    {n:'NAVEGADOR',sc:Math.floor(Math.random()*15+78),c:oldBr?'var(--c4)':'var(--c1)'},
-    {n:'DADOS',sc:Math.floor(Math.random()*12+78),c:'var(--c4)'},
-  ];
-  var catEl=document.getElementById(_T.cats);catEl.innerHTML='';
-  catData.forEach(function(ct){
-    var d=document.createElement('div');d.className='cat';
-    d.innerHTML='<div class="cat-top"><span class="cat-name">'+ct.n+'</span>'+
-      '<span class="cat-val" style="color:'+ct.c+'">'+ct.sc+'</span></div>'+
-      '<div class="cat-bar"><div class="cat-fill" id="cf_'+ct.n+'" style="background:'+ct.c+'"></div></div>';
-    catEl.appendChild(d);
-    setTimeout(function(){document.getElementById('cf_'+ct.n).style.width=ct.sc+'%'},400);
+  document.getElementById('enter').addEventListener('click', function () { go('painel'); });
+  links.forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); go(a.getAttribute('href').slice(1)); });
   });
 
-  // threats
-  var threats=[
-    {ic:'\uD83D\uDEE1',n:'N\xfacleo do Sistema Operacional',s:'safe'},
-    {ic:'\uD83C\uDF10',n:'Conex\xf5es de Rede & DNS',s:'safe'},
-    {ic:'\uD83C\uDF6A',n:'Cookies & Rastreadores',s:'warn'},
-    {ic:'\uD83D\uDD0C',n:'Extens\xf5es do Navegador',s:plg>8?'warn':'safe'},
-    {ic:'\uD83D\uDCBE',n:'Armazenamento Local',s:noStor?'warn':'safe'},
-    {ic:'\uD83D\uDD10',n:'Certificados SSL/TLS',s:noHttps?'warn':'safe'},
-    {ic:'\uD83D\uDD04',n:'Vers\xe3o do Navegador',s:oldBr?'warn':'safe'},
-    {ic:'\uD83D\uDEF0',n:'Comunica\xe7\xe3o de Rede',s:'safe'},
-  ];
-  var tl=document.getElementById(_T.tl);tl.innerHTML='';
-  var lbs={safe:'SEGURO',warn:'ATEN\xc7\xc3O',dang:'PERIGO'};
-  threats.forEach(function(t,i){
-    setTimeout(function(){
-      var d=document.createElement('div');d.className='ti';
-      d.style.animationDelay='0ms';
-      d.innerHTML='<span class="tic">'+t.ic+'</span><span class="tn">'+t.n+'</span>'+
-        '<span class="ts t'+t.s+'">'+lbs[t.s]+'</span>';
-      tl.appendChild(d);
-    },i*90);
-  });
-
-  // recommendations
-  var recs=[];
-  if(noHttps)recs.push({txt:'Use uma conex\xe3o HTTPS. Acesse o site atrav\xe9s de https:// para criptografar sua navega\xe7\xe3o.',lv:'crit'});
-  if(oldBr)recs.push({txt:'Atualize seu navegador. Vers\xf5es desatualizadas possuem vulnerabilidades conhecidas.',lv:'imp'});
-  if(plg>8)recs.push({txt:'Voc\xea possui '+plg+' plugins detectados. Revise e remova extens\xf5es desnecess\xe1rias.',lv:'imp'});
-  recs.push({txt:'Limpe cookies de terceiros regularmente para reduzir o rastreamento online.',lv:'normal'});
-  recs.push({txt:'Ative a autentica\xe7\xe3o em dois fatores (2FA) nas suas contas mais importantes.',lv:'normal'});
-  if(_MODE==='deep')recs.push({txt:'Use um gerenciador de senhas para manter credenciais \xfanicas e seguras por servi\xe7o.',lv:'normal'});
-  var rsec=document.getElementById(_T.recsec);
-  rsec.style.display='block';
-  var rl=document.getElementById(_T.reclist);rl.innerHTML='';
-  recs.forEach(function(r){
-    var d=document.createElement('div');
-    d.className='rec-item'+(r.lv==='crit'?' crit':r.lv==='imp'?' imp':'');
-    d.innerHTML='<span class="rec-ico">'+(r.lv==='crit'?'\uD83D\uDD34':r.lv==='imp'?'\u26A0\uFE0F':'\u2139\uFE0F')+'</span><span>'+r.txt+'</span>';
-    rl.appendChild(d);
-  });
-
-  // save result
-  var sha=_Θβ(navigator.userAgent+Date.now()).toString(16).padStart(8,'0');
-  _lastResult={score:score,mode:_MODE,date:now.toLocaleString(),threats:threats,recs:recs,sha:sha};
-  _saveHistory(_lastResult);
-  _loadHistory();
-  _scanning=false;
-}
-
-// ━━━ History ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-function _saveHistory(r){
-  try{
-    var n=parseInt(localStorage.getItem(_T.key)||'0')+1;
-    localStorage.setItem(_T.key,n);
-    document.getElementById(_T.scn).textContent=n;
-    var hist=JSON.parse(localStorage.getItem('lmx_hist')||'[]');
-    hist.unshift({sc:r.score,dt:r.date,md:r.mode});
-    if(hist.length>5)hist=hist.slice(0,5);
-    localStorage.setItem('lmx_hist',JSON.stringify(hist));
-  }catch(e){}
-}
-function _loadHistory(){
-  try{
-    var hist=JSON.parse(localStorage.getItem('lmx_hist')||'[]');
-    var hl=document.getElementById(_T.hlist);hl.innerHTML='';
-    if(!hist.length){var d=document.createElement('div');d.className='hist-empty';d.textContent='Nenhuma varredura anterior.';hl.appendChild(d);return}
-    hist.forEach(function(h,i){
-      var d=document.createElement('div');d.className='hist-item';
-      var col=h.sc>=85?'var(--c2)':h.sc>=70?'var(--c4)':'var(--c3)';
-      d.innerHTML='<span class="hist-date">'+h.dt+'</span>'+
-        '<span class="hist-mode">'+h.md.toUpperCase()+'</span>'+
-        '<span class="hist-score" style="color:'+col+'">'+h.sc+'</span>';
-      hl.appendChild(d);
-    });
-  }catch(e){}
-}
-_loadHistory();
-
-// ━━━ Export report ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-function exportReport(){
-  var r=_lastResult;
-  if(!r){alert('Execute uma varredura primeiro.');return}
-  var lines=[
-    '═══════════════════════════════════════════',
-    '  LUMEX GUARD PRO — RELATÓRIO DE SEGURANÇA',
-    '  v3.7.1 · LUMEX FORGE SECURITY DIVISION',
-    '═══════════════════════════════════════════',
-    '',
-    'Data: '+r.date,
-    'Modo: '+r.mode.toUpperCase(),
-    'Score de Segurança: '+r.score+'/100',
-    '',
-    '─── RESULTADO POR ITEM ───────────────────',
-  ];
-  var lbs={safe:'[SEGURO]',warn:'[ATENÇÃO]',dang:'[PERIGO]'};
-  r.threats.forEach(function(t){lines.push('  '+lbs[t.s]+' '+t.n)});
-  lines.push('');lines.push('─── RECOMENDAÇÕES ────────────────────────');
-  r.recs.forEach(function(rec,i){lines.push('  '+(i+1)+'. '+rec.txt)});
-  lines.push('');lines.push('─── VERIFICAÇÃO ──────────────────────────');
-  lines.push('  SHA: '+r.sha+'...');
-  lines.push('  Gerado por LUMEX GUARD PRO');
-  lines.push('═══════════════════════════════════════════');
-  var txt=lines.join('\n');
-  var bl=new Blob([txt],{type:'text/plain'});
-  var url=URL.createObjectURL(bl);
-  var a=document.createElement('a');a.href=url;a.download=$$([76,109,120,82,101,108,97,116,111,114,105,111,46,116,120,116]);
-  document.body.appendChild(a);a.click();document.body.removeChild(a);
-  setTimeout(function(){URL.revokeObjectURL(url)},800);
-}
-
-// ━━━ Download ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-function dlAgent(){
-  var html=document.documentElement.outerHTML;
-  var bl=new Blob([html],{type:_T.thtml});
-  var url=URL.createObjectURL(bl);
-  var a=document.createElement('a');a.href=url;a.download=_T.fname;
-  document.body.appendChild(a);a.click();document.body.removeChild(a);
-  setTimeout(function(){URL.revokeObjectURL(url)},800);
-}
-
-// ━━━ [L2+L5] Fusion guardian ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-(function _Γ(){
-  /* 0x4c554d4558 — LUMEX_GUARD_PRO — 0x47554152 — 7731_cafebabe */
-  if(typeof $$!=='function'||!_TASKS||!_T||!_Ω0){document.body.style.visibility='hidden';return}
-  var _p=(_Ω0^_Ω1)^(_Ω2^_Ω3); void _p;
-  // LMXG_v371_7731a3b2c1d0_e4f5a6b7_28391a4b_FORGE_GUARDIAN_ACTIVE
-})();
-// fix ref
-var _TASKS=_BANKS;
-
-// ━━━ [L4+L5] Fusion decoy export ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-var __LUMEX_EXPORTS__={_core:_decoys__,_sentinel:[_Ω0,_Ω1,_Ω2,_Ω3],_hash:_Θβ,_sig:$$([76,88,71,118,51,55,49,45,80,82,79]),_build:$$([70,79,82,71,69,95,80,82,79,68])};
-// 0x4c 0x58 0x47 — 0x76 0x33 0x37 0x31 — _alpha_7731 _beta_a3b2 _LUMEX_FORGE_©2024
-
+  // o estado fica só na memória: ao abrir ou recarregar, sempre começa na tela inicial
+  show();
 </script>
 </body>
 </html>
