@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The Sites Services</title>
-  <meta name="description" content="The Sites Services: painel da empresa com desenvolvimento, sites finalizados, salários e estilos do app.">
+  <meta name="description" content="The Sites Services: área da equipe com projetos, sites finalizados, pagamentos e apresentação dos integrantes.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23141414'/%3E%3Cpath d='M62 18a34 34 0 1 0 20 60A28 28 0 0 1 62 18z' fill='%23fff'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,6 +27,7 @@
       --soft: #efede5;
       --accent: #141414;
       --on-accent: #ffffff;
+      --danger: #b4443a;
       --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05);
       --display: "Cormorant Garamond", Garamond, "Times New Roman", serif;
       --text: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
@@ -42,6 +43,7 @@
       --soft: #1f1f23;
       --accent: #f2f2f0;
       --on-accent: #0d0d0f;
+      --danger: #e58a7e;
       --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
       color-scheme: dark;
     }
@@ -61,9 +63,11 @@
       padding-bottom: env(safe-area-inset-bottom, 0px);
       transition: background-color .25s ease, color .25s ease;
     }
-    button { font: inherit; color: inherit; cursor: pointer; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    .ico { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
     /* ============ Tela inicial ============ */
     .intro {
@@ -84,6 +88,7 @@
       line-height: 1.15;
     }
     .intro h1 span { display: block; }
+    .intro small { display: block; margin-top: 1.1rem; color: var(--muted); font-size: 1rem; letter-spacing: .12em; text-transform: uppercase; }
 
     .btn {
       padding: .9rem 2.6rem;
@@ -98,6 +103,13 @@
     }
     .btn:hover { opacity: .86; }
     .btn:active { transform: scale(.98); }
+    .btn-s { padding: .7rem 1.25rem; font-size: 1.05rem; letter-spacing: .02em; }
+    .btn-block { width: 100%; }
+    .ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+    .ghost:hover { opacity: 1; border-color: var(--fg); }
+    .del { padding: .3rem .55rem; background: none; border: 0; border-radius: 8px; color: var(--muted); font-size: .98rem; }
+    .del:hover, .del.armed { color: var(--danger); }
+    .del.armed { font-weight: 600; }
 
     /* ============ Painel: menu lateral ============ */
     .app {
@@ -130,7 +142,9 @@
     }
     .side nav { display: grid; gap: .25rem; }
     .side nav a {
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
       padding: .7rem 1rem;
       border-radius: 10px;
       color: var(--muted);
@@ -148,10 +162,10 @@
 
     /* ============ Painel: conteúdo ============ */
     .main {
-      max-width: 70rem;
+      max-width: 72rem;
       padding: 2.5rem clamp(1.25rem, 4vw, 3rem) 4rem;
     }
-    .head { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1.75rem; }
+    .head { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1.5rem; }
     .head h2 {
       margin: 0;
       font-family: var(--display);
@@ -170,6 +184,13 @@
     .dark .head-moon { display: block; }
 
     .view { animation: fade .25s ease; }
+    .func {
+      margin: 0 0 1.5rem;
+      padding: .15rem 0 .15rem 1rem;
+      border-left: 3px solid var(--accent);
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
 
     .card {
       padding: 1.5rem;
@@ -186,7 +207,6 @@
       font-weight: 600;
       line-height: 1.2;
     }
-    .narrow { max-width: 30rem; }
 
     .list { margin: 0; padding: 0; list-style: none; }
     .list li { padding: .75rem 0; font-size: 1.2rem; }
@@ -211,9 +231,99 @@
       margin-top: 1.25rem;
     }
 
+    /* números do painel inicial */
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .stat { padding: 1.1rem 1.25rem; }
+    .stat .k { display: block; color: var(--muted); font-size: .85rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+    .stat .v { display: block; margin-top: .2rem; font-family: var(--display); font-size: 2.4rem; font-weight: 600; line-height: 1.1; }
+    .stat .v { overflow-wrap: anywhere; }
+    .stat .v.money { font-size: 1.65rem; line-height: 1.5; }
+    .stat .s { display: block; color: var(--muted); font-size: .98rem; }
+
+    /* ============ Formulários e listas ============ */
+    .split { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    .form { display: grid; gap: .9rem; }
+    .form h3 { margin: 0; }
+    .field label { display: block; margin-bottom: .3rem; color: var(--muted); font-size: .95rem; font-weight: 600; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: .65rem .8rem;
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      transition: border-color .15s ease;
+    }
+    .field input:hover, .field select:hover, .field textarea:hover { border-color: var(--muted); }
+    .field input[type="range"] { padding: 0; accent-color: var(--accent); }
+    .field textarea { min-height: 11rem; font-family: ui-monospace, Consolas, monospace; font-size: .9rem; line-height: 1.4; resize: vertical; }
+    .hint { margin: 0; color: var(--muted); font-size: .98rem; }
+
+    .stack { display: grid; gap: 1rem; }
+    .item { padding: 1.1rem 1.25rem; }
+    .row { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+    .it-title { margin: 0; font-family: var(--display); font-size: 1.45rem; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+    .it-meta { margin: .15rem 0 0; color: var(--muted); font-size: 1.02rem; overflow-wrap: anywhere; }
+    .it-meta a { color: var(--fg); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .85rem; }
+    .chip {
+      display: inline-block;
+      padding: .15rem .7rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: .95rem;
+      font-weight: 600;
+      white-space: nowrap;
+      background: none;
+    }
+    .chip.late { color: var(--danger); border-color: currentColor; }
+    .chip.paid { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    button.chip { cursor: pointer; }
+    button.chip:hover { border-color: var(--fg); color: var(--fg); }
+    button.chip.paid:hover { color: var(--on-accent); opacity: .85; }
+
+    .bar { height: .5rem; margin-top: .9rem; background: var(--soft); border-radius: 999px; overflow: hidden; }
+    .bar span { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width .2s ease; }
+    .prog { display: flex; align-items: center; gap: .8rem; margin-top: .6rem; color: var(--muted); font-size: 1rem; }
+    .prog input { flex: 1; min-width: 0; accent-color: var(--accent); }
+    .prog b { min-width: 2.8rem; color: var(--fg); text-align: right; }
+
+    .empty { padding: 1.75rem 1.25rem; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); text-align: center; }
+
+    .group-title { display: flex; align-items: baseline; gap: .6rem; margin: 1.6rem 0 .75rem; font-family: var(--display); font-size: 1.5rem; font-weight: 600; }
+    .group-title:first-child { margin-top: 0; }
+    .group-title small { color: var(--muted); font-family: var(--text); font-size: 1rem; font-weight: 500; }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
+    .member { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .9rem; position: relative; }
+    .member .del { position: absolute; top: .5rem; right: .5rem; }
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 3.2rem;
+      height: 3.2rem;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-family: var(--display);
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+    .member .it-title { padding-right: 2.5rem; }
+    .member .chip { margin-top: .35rem; }
+    .member .spec { margin: .45rem 0 0; color: var(--muted); font-size: 1.02rem; overflow-wrap: anywhere; }
+
+    .sums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .sums .stat .v { font-size: 1.8rem; }
+    .pay { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .pay .amount { font-family: var(--display); font-size: 1.5rem; font-weight: 600; }
+    .pay .who-date { min-width: 0; flex: 1 1 10rem; }
+
     /* ============ Aba Estilos APP ============ */
-    .style-card { display: grid; justify-items: center; gap: .9rem; max-width: 18rem; text-align: center; }
+    .cards-row { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-start; }
+    .style-card { display: grid; justify-items: center; gap: .9rem; width: 18rem; text-align: center; }
     .style-card h3 { margin: 0; }
+    .data-card { flex: 1 1 22rem; max-width: 36rem; }
     .moon { width: 4.5rem; height: 4.5rem; filter: drop-shadow(0 1px 3px rgba(0,0,0,.25)); }
     .apply {
       width: 100%;
@@ -228,9 +338,29 @@
     }
     .apply:hover { background: var(--bg); border-color: var(--accent); }
 
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+      z-index: 10;
+      max-width: calc(100% - 2rem);
+      padding: .7rem 1.2rem;
+      background: var(--accent);
+      color: var(--on-accent);
+      border-radius: 999px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      transform: translateX(-50%);
+      box-shadow: var(--shadow);
+      animation: fade .2s ease;
+    }
+
     /* ============ Telas menores ============ */
+    @media (max-width: 1100px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 1000px) {
-      .grid3 { grid-template-columns: 1fr; }
+      .grid3, .split { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 760px) {
       .app { grid-template-columns: minmax(0, 1fr); }
@@ -239,6 +369,11 @@
       .side nav { display: flex; gap: .35rem; padding-bottom: .25rem; overflow-x: auto; }
       .side nav a { white-space: nowrap; }
       .main { padding-top: 1.75rem; }
+      .head h2 { font-size: 2.1rem; }
+      .sums { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .stats { grid-template-columns: minmax(0, 1fr); }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -247,9 +382,16 @@
 </head>
 <body>
 
-  <!-- Desenho da lua (definido uma vez e reutilizado com <use href="#moon">) -->
+  <!-- Desenhos reutilizados: ícones do menu e a lua (usados com <use href="#...">) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20M9.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M21 20v-1.5a4 4 0 0 0-3-3.9M15.5 4.2a3.5 3.5 0 0 1 0 6.6"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v4M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2M16 14.5h.01"/></symbol>
+      <symbol id="i-style" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M8 15v4"/></symbol>
+
       <radialGradient id="mBase" cx="38%" cy="34%" r="78%">
         <stop offset="0" stop-color="#ffffff"/>
         <stop offset=".55" stop-color="#efeff3"/>
@@ -309,7 +451,10 @@
 
   <!-- Tela inicial -->
   <main class="intro" id="intro">
-    <h1><span>The</span><span>Sites</span><span>Services</span></h1>
+    <div>
+      <h1><span>The</span><span>Sites</span><span>Services</span></h1>
+      <small>Área da equipe</small>
+    </div>
     <button class="btn" id="enter" type="button">ENTRAR</button>
   </main>
 
@@ -318,11 +463,12 @@
     <aside class="side">
       <button class="brand" id="brand" type="button" aria-label="Voltar à tela inicial">The Sites Services</button>
       <nav aria-label="Painel">
-        <a href="#painel" data-route="painel">Painel inicial</a>
-        <a href="#desenvolvimento" data-route="desenvolvimento">Desenvolvimento</a>
-        <a href="#sites-finalizados" data-route="sites-finalizados">Sites finalizados</a>
-        <a href="#salarios" data-route="salarios">Salários</a>
-        <a href="#estilos-app" data-route="estilos-app">Estilos APP</a>
+        <a href="#painel" data-route="painel"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Painel inicial</a>
+        <a href="#equipe" data-route="equipe"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>Equipe</a>
+        <a href="#desenvolvimento" data-route="desenvolvimento"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>Desenvolvimento</a>
+        <a href="#sites-finalizados" data-route="sites-finalizados"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Sites finalizados</a>
+        <a href="#salarios" data-route="salarios"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg>Salários</a>
+        <a href="#estilos-app" data-route="estilos-app"><svg class="ico" aria-hidden="true"><use href="#i-style"/></svg>Estilos APP</a>
       </nav>
     </aside>
 
@@ -337,6 +483,7 @@
 
       <!-- Cada aba é uma <section class="view"> com data-view, data-title e data-sub -->
       <section class="view" data-view="painel" data-title="Painel inicial" data-sub="Quem faz o quê na equipe.">
+        <div class="stats" id="stats"></div>
         <div class="card">
           <p class="lead">Cada funcionário tem uma função. Veja quem faz o quê:</p>
           <ul class="who">
@@ -374,94 +521,485 @@
         </div>
       </section>
 
+      <section class="view" data-view="equipe" data-title="Equipe" data-sub="Quem faz parte da The Sites Services." hidden>
+        <p class="func">Apresentar os integrantes, a função e a especialidade de cada um.</p>
+        <div class="split">
+          <form class="card form" id="form-team" novalidate>
+            <h3>Novo integrante</h3>
+            <div class="field"><label for="t-name">Nome</label><input id="t-name" maxlength="60" autocomplete="off"></div>
+            <div class="field">
+              <label for="t-role">Função</label>
+              <select id="t-role"><option>Scripter</option><option>Designer</option><option>Idealista</option></select>
+            </div>
+            <div class="field"><label for="t-spec">Especialidade</label><input id="t-spec" maxlength="80" autocomplete="off" placeholder="O que essa pessoa faz de melhor"></div>
+            <button class="btn btn-s btn-block" type="submit">Adicionar</button>
+            <p class="hint">Salvo apenas neste navegador.</p>
+          </form>
+          <div id="team-list"></div>
+        </div>
+      </section>
+
       <section class="view" data-view="desenvolvimento" data-title="Desenvolvimento" data-sub="Acompanhamento dos projetos em andamento." hidden>
-        <div class="card narrow">
-          <h3>Função</h3>
-          <ul class="list">
-            <li>Mostrar projetos ativos.</li>
-            <li>Identificar responsáveis e prazos.</li>
-            <li>Acompanhar o progresso de cada projeto.</li>
-          </ul>
+        <p class="func">Mostrar projetos ativos · Identificar responsáveis e prazos · Acompanhar o progresso de cada projeto.</p>
+        <div class="split">
+          <form class="card form" id="form-proj" novalidate>
+            <h3>Novo projeto</h3>
+            <div class="field"><label for="p-name">Projeto</label><input id="p-name" maxlength="80" autocomplete="off"></div>
+            <div class="field"><label for="p-client">Cliente (opcional)</label><input id="p-client" maxlength="80" autocomplete="off"></div>
+            <div class="field"><label for="p-owner">Responsável</label><input id="p-owner" maxlength="60" list="dl-team" autocomplete="off"></div>
+            <div class="field"><label for="p-due">Prazo</label><input id="p-due" type="date"></div>
+            <button class="btn btn-s btn-block" type="submit">Adicionar projeto</button>
+            <p class="hint">Salvo apenas neste navegador.</p>
+          </form>
+          <div id="proj-list" class="stack"></div>
         </div>
       </section>
 
       <section class="view" data-view="sites-finalizados" data-title="Sites finalizados" data-sub="Registro dos sites já entregues." hidden>
-        <div class="card narrow">
-          <h3>Função</h3>
-          <ul class="list">
-            <li>Registrar sites entregues.</li>
-            <li>Organizar informações dos clientes e datas de entrega.</li>
-          </ul>
+        <p class="func">Registrar sites entregues · Organizar informações dos clientes e datas de entrega.</p>
+        <div class="split">
+          <form class="card form" id="form-done" novalidate>
+            <h3>Registrar entrega</h3>
+            <div class="field"><label for="d-name">Site</label><input id="d-name" maxlength="80" autocomplete="off"></div>
+            <div class="field"><label for="d-client">Cliente</label><input id="d-client" maxlength="80" autocomplete="off"></div>
+            <div class="field"><label for="d-date">Data de entrega</label><input id="d-date" type="date"></div>
+            <div class="field"><label for="d-url">Link do site (opcional)</label><input id="d-url" maxlength="200" inputmode="url" autocomplete="off" placeholder="https://"></div>
+            <button class="btn btn-s btn-block" type="submit">Registrar</button>
+            <p class="hint">Salvo apenas neste navegador.</p>
+          </form>
+          <div id="done-list" class="stack"></div>
         </div>
       </section>
 
       <section class="view" data-view="salarios" data-title="Salários" data-sub="Controle dos pagamentos da equipe." hidden>
-        <div class="card narrow">
-          <h3>Função</h3>
-          <ul class="list">
-            <li>Registrar pagamentos.</li>
-            <li>Mostrar valores, datas e situação dos pagamentos.</li>
-            <li>Organizar os ganhos dos integrantes.</li>
-          </ul>
+        <p class="func">Registrar pagamentos · Mostrar valores, datas e situação dos pagamentos · Organizar os ganhos dos integrantes.</p>
+        <div class="sums" id="pay-sum"></div>
+        <div class="split">
+          <form class="card form" id="form-pay" novalidate>
+            <h3>Novo pagamento</h3>
+            <div class="field"><label for="y-who">Integrante</label><input id="y-who" maxlength="60" list="dl-team" autocomplete="off"></div>
+            <div class="field"><label for="y-val">Valor (R$)</label><input id="y-val" type="number" min="0" step="0.01" inputmode="decimal"></div>
+            <div class="field"><label for="y-date">Data</label><input id="y-date" type="date"></div>
+            <div class="field">
+              <label for="y-status">Situação</label>
+              <select id="y-status"><option value="pending">Pendente</option><option value="paid">Pago</option></select>
+            </div>
+            <button class="btn btn-s btn-block" type="submit">Registrar pagamento</button>
+            <p class="hint">Salvo apenas neste navegador. Quem abrir o site em outro aparelho não vê estes valores.</p>
+          </form>
+          <div id="pay-list" class="stack"></div>
         </div>
       </section>
 
       <section class="view" data-view="estilos-app" data-title="Estilos APP" data-sub="Escolha um estilo para aplicar no site." hidden>
-        <div class="card style-card">
-          <svg class="moon" viewBox="0 0 100 100" role="img" aria-label="Lua crescente"><use href="#moon"/></svg>
-          <h3>Dark</h3>
-          <button class="apply" id="apply" type="button" aria-pressed="false">Aplicar estilo Dark</button>
+        <div class="cards-row">
+          <div class="card style-card">
+            <svg class="moon" viewBox="0 0 100 100" role="img" aria-label="Lua crescente"><use href="#moon"/></svg>
+            <h3>Dark</h3>
+            <button class="apply" id="apply" type="button" aria-pressed="false">Aplicar estilo Dark</button>
+          </div>
+          <div class="card data-card form">
+            <h3>Backup dos dados</h3>
+            <p class="hint">Os dados ficam só neste navegador. Gere o backup para guardar ou levar para outro aparelho, e cole depois para restaurar.</p>
+            <div class="field"><label for="backup-box">Backup</label><textarea id="backup-box" spellcheck="false" placeholder="Clique em Gerar backup"></textarea></div>
+            <div class="actions" style="margin-top:0">
+              <button class="btn btn-s ghost" id="backup-make" type="button">Gerar backup</button>
+              <button class="btn btn-s ghost" id="backup-restore" type="button">Restaurar backup</button>
+            </div>
+          </div>
         </div>
       </section>
     </div>
   </div>
+
+  <datalist id="dl-team"></datalist>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script>
     (function () {
       'use strict';
 
       var STYLE_KEY = 'sts-style';
+      var DATA_KEY = 'sts-data';
+      var ROLES = ['Scripter', 'Designer', 'Idealista'];
+      var ROLE_PLURAL = { Scripter: 'Scripters', Designer: 'Designers', Idealista: 'Idealistas' };
       var root = document.documentElement;
 
-      var intro = document.getElementById('intro');
-      var app = document.getElementById('app');
-      var title = document.getElementById('title');
-      var sub = document.getElementById('sub');
-      var applyBtn = document.getElementById('apply');
-      var links = Array.prototype.slice.call(document.querySelectorAll('[data-route]'));
-      var views = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
+      function $(id) { return document.getElementById(id); }
+      function all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
 
+      /* ============ Utilidades ============ */
+      function h(tag, props, kids) {
+        var el = document.createElement(tag);
+        Object.keys(props || {}).forEach(function (k) {
+          var v = props[k];
+          if (v === null || v === undefined || v === false) return;
+          if (k === 'class') el.className = v;
+          else if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), v);
+          else el.setAttribute(k, v === true ? '' : v);
+        });
+        (kids || []).forEach(function (c) { if (c !== null && c !== undefined) el.append(c); });
+        return el;
+      }
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      function todayISO() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+      function parseISO(s) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+        if (!m) return null;
+        var d = new Date(+m[1], +m[2] - 1, +m[3]);
+        return d.getMonth() === +m[2] - 1 ? d : null;
+      }
+      function fmtDate(s) { var d = parseISO(s); return d ? d.toLocaleDateString('pt-BR') : '—'; }
+      function daysUntil(s) {
+        var d = parseISO(s);
+        return d ? Math.round((d - parseISO(todayISO())) / 864e5) : null;
+      }
+      var brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+      function money(cents) { return brl.format(cents / 100); }
+      function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+      function str(x, max) { return String(x === null || x === undefined ? '' : x).trim().slice(0, max); }
+      function initials(name) {
+        var p = name.split(/\s+/).filter(Boolean);
+        if (!p.length) return '?';
+        var a = Array.from(p[0])[0] || '?';
+        var b = p.length > 1 ? (Array.from(p[p.length - 1])[0] || '') : '';
+        return (a + b).toUpperCase();
+      }
+      function safeUrl(u) {
+        if (!u) return '';
+        try { var x = new URL(u); return (x.protocol === 'http:' || x.protocol === 'https:') ? x.href : ''; } catch (e) { return ''; }
+      }
+
+      var toastTimer;
+      function toast(msg) {
+        var t = $('toast');
+        t.textContent = msg;
+        t.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.hidden = true; }, 2600);
+      }
+      // botão de duas etapas: o primeiro clique pede confirmação, o segundo executa
+      function armed(btn, confirmText, action) {
+        var label = btn.textContent, on = false, timer;
+        btn.addEventListener('click', function () {
+          if (!on) {
+            on = true; btn.textContent = confirmText; btn.classList.add('armed');
+            timer = setTimeout(reset, 3000);
+            return;
+          }
+          clearTimeout(timer); reset(); action();
+        });
+        function reset() { on = false; btn.textContent = label; btn.classList.remove('armed'); }
+        return btn;
+      }
+
+      /* ============ Dados (salvos no navegador) ============ */
+      function arr(x) { return Array.isArray(x) ? x : []; }
+      function normalize(raw) {
+        raw = raw && typeof raw === 'object' ? raw : {};
+        return {
+          team: arr(raw.team).map(function (m) {
+            m = m || {};
+            return { id: str(m.id, 30) || uid(), name: str(m.name, 60), role: ROLES.indexOf(m.role) >= 0 ? m.role : 'Scripter', spec: str(m.spec, 80) };
+          }).filter(function (m) { return m.name; }),
+          projects: arr(raw.projects).map(function (p) {
+            p = p || {};
+            var prog = Math.round(Number(p.progress));
+            return { id: str(p.id, 30) || uid(), name: str(p.name, 80), client: str(p.client, 80), owner: str(p.owner, 60),
+                     due: parseISO(p.due) ? p.due : '', progress: isFinite(prog) ? Math.min(100, Math.max(0, prog)) : 0 };
+          }).filter(function (p) { return p.name; }),
+          delivered: arr(raw.delivered).map(function (d) {
+            d = d || {};
+            return { id: str(d.id, 30) || uid(), name: str(d.name, 80), client: str(d.client, 80),
+                     date: parseISO(d.date) ? d.date : '', url: safeUrl(str(d.url, 200)) };
+          }).filter(function (d) { return d.name; }),
+          payments: arr(raw.payments).map(function (y) {
+            y = y || {};
+            var c = Math.round(Number(y.cents));
+            return { id: str(y.id, 30) || uid(), who: str(y.who, 60), cents: isFinite(c) && c >= 0 ? c : 0,
+                     date: parseISO(y.date) ? y.date : '', paid: y.paid === true };
+          }).filter(function (y) { return y.who; })
+        };
+      }
+      var db;
+      try { db = normalize(JSON.parse(localStorage.getItem(DATA_KEY) || 'null')); } catch (e) { db = normalize(null); }
+      function save() {
+        try { localStorage.setItem(DATA_KEY, JSON.stringify(db)); }
+        catch (e) { toast('Não foi possível salvar neste navegador.'); }
+      }
+      function changed() { save(); renderAll(); }
+
+      /* ============ Desenho das telas ============ */
+      function renderStats() {
+        var pending = db.payments.reduce(function (s, y) { return y.paid ? s : s + y.cents; }, 0);
+        var data = [
+          ['Projetos ativos', String(db.projects.length), 'em andamento'],
+          ['Sites entregues', String(db.delivered.length), 'finalizados'],
+          ['Integrantes', String(db.team.length), 'na equipe'],
+          ['A pagar', money(pending), 'pagamentos pendentes', true]
+        ];
+        var box = $('stats');
+        box.textContent = '';
+        data.forEach(function (d) {
+          box.append(h('div', { class: 'card stat' }, [
+            h('span', { class: 'k' }, [d[0]]), h('span', { class: 'v' + (d[3] ? ' money' : '') }, [d[1]]), h('span', { class: 's' }, [d[2]])
+          ]));
+        });
+      }
+
+      function renderTeam() {
+        var box = $('team-list');
+        box.textContent = '';
+        var dl = $('dl-team');
+        dl.textContent = '';
+        db.team.forEach(function (m) { dl.append(h('option', { value: m.name })); });
+
+        if (!db.team.length) {
+          box.append(h('div', { class: 'empty' }, ['Nenhum integrante ainda. Adicione o primeiro ao lado.']));
+          return;
+        }
+        ['Scripter', 'Designer', 'Idealista'].forEach(function (role) {
+          var list = db.team.filter(function (m) { return m.role === role; });
+          if (!list.length) return;
+          box.append(h('div', { class: 'group-title' }, [ROLE_PLURAL[role], h('small', {}, [String(list.length)])]));
+          var grid = h('div', { class: 'team-grid' });
+          list.forEach(function (m) {
+            var del = armed(h('button', { class: 'del', type: 'button', 'aria-label': 'Remover ' + m.name }, ['Remover']), 'Confirmar?', function () {
+              db.team = db.team.filter(function (x) { return x.id !== m.id; });
+              changed();
+            });
+            grid.append(h('article', { class: 'card item member' }, [
+              h('div', { class: 'avatar', 'aria-hidden': 'true' }, [initials(m.name)]),
+              h('div', {}, [
+                h('h4', { class: 'it-title' }, [m.name]),
+                h('span', { class: 'chip' }, [m.role]),
+                m.spec ? h('p', { class: 'spec' }, [m.spec]) : null
+              ]),
+              del
+            ]));
+          });
+          box.append(grid);
+        });
+      }
+
+      function dueChip(p) {
+        var n = daysUntil(p.due);
+        if (n === null) return h('span', { class: 'chip' }, ['Sem prazo']);
+        if (n < 0) return h('span', { class: 'chip late' }, ['Atrasado há ' + (-n) + (n === -1 ? ' dia' : ' dias')]);
+        if (n === 0) return h('span', { class: 'chip late' }, ['Vence hoje']);
+        if (n === 1) return h('span', { class: 'chip' }, ['Vence amanhã']);
+        return h('span', { class: 'chip' }, ['Em ' + n + ' dias']);
+      }
+
+      function renderProjects() {
+        var box = $('proj-list');
+        box.textContent = '';
+        if (!db.projects.length) {
+          box.append(h('div', { class: 'empty' }, ['Nenhum projeto em andamento. Adicione o primeiro ao lado.']));
+          return;
+        }
+        db.projects.slice().sort(function (a, b) {
+          if (!a.due && !b.due) return 0;
+          if (!a.due) return 1;
+          if (!b.due) return -1;
+          return a.due < b.due ? -1 : a.due > b.due ? 1 : 0;
+        }).forEach(function (p) {
+          var fill = h('span');
+          fill.style.width = p.progress + '%';
+          var pct = h('b', {}, [p.progress + '%']);
+          var range = h('input', { type: 'range', min: '0', max: '100', step: '5', value: String(p.progress), 'aria-label': 'Progresso de ' + p.name });
+          range.addEventListener('input', function () { fill.style.width = range.value + '%'; pct.textContent = range.value + '%'; });
+          range.addEventListener('change', function () { p.progress = Number(range.value); save(); });
+
+          var meta = [];
+          if (p.client) meta.push('Cliente: ' + p.client);
+          meta.push('Responsável: ' + (p.owner || 'não definido'));
+          if (p.due) meta.push('Prazo: ' + fmtDate(p.due));
+
+          var del = armed(h('button', { class: 'del', type: 'button' }, ['Excluir']), 'Confirmar?', function () {
+            db.projects = db.projects.filter(function (x) { return x.id !== p.id; });
+            changed();
+          });
+          var done = h('button', { class: 'btn btn-s', type: 'button', onclick: function () {
+            db.delivered.unshift({ id: uid(), name: p.name, client: p.client, date: todayISO(), url: '' });
+            db.projects = db.projects.filter(function (x) { return x.id !== p.id; });
+            changed();
+            toast('Projeto movido para Sites finalizados.');
+          } }, ['Concluir']);
+
+          box.append(h('article', { class: 'card item' }, [
+            h('div', { class: 'row' }, [
+              h('div', {}, [h('h4', { class: 'it-title' }, [p.name]), h('p', { class: 'it-meta' }, [meta.join(' · ')])]),
+              dueChip(p)
+            ]),
+            h('div', { class: 'bar', 'aria-hidden': 'true' }, [fill]),
+            h('div', { class: 'prog' }, [h('span', {}, ['Progresso']), range, pct]),
+            h('div', { class: 'actions' }, [done, del])
+          ]));
+        });
+      }
+
+      function renderDelivered() {
+        var box = $('done-list');
+        box.textContent = '';
+        if (!db.delivered.length) {
+          box.append(h('div', { class: 'empty' }, ['Nenhum site registrado ainda. Conclua um projeto ou registre uma entrega.']));
+          return;
+        }
+        db.delivered.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }).forEach(function (d) {
+          var meta = [];
+          if (d.client) meta.push('Cliente: ' + d.client);
+          meta.push('Entregue em ' + fmtDate(d.date));
+          var kids = [h('span', {}, [meta.join(' · ')])];
+          if (d.url) {
+            kids.push(' · ');
+            kids.push(h('a', { href: d.url, target: '_blank', rel: 'noopener noreferrer' }, ['Abrir site']));
+          }
+          var del = armed(h('button', { class: 'del', type: 'button', 'aria-label': 'Excluir ' + d.name }, ['Excluir']), 'Confirmar?', function () {
+            db.delivered = db.delivered.filter(function (x) { return x.id !== d.id; });
+            changed();
+          });
+          box.append(h('article', { class: 'card item' }, [
+            h('div', { class: 'row' }, [
+              h('div', {}, [h('h4', { class: 'it-title' }, [d.name]), h('p', { class: 'it-meta' }, kids)]),
+              del
+            ])
+          ]));
+        });
+      }
+
+      function renderPayments() {
+        var paid = 0, pending = 0;
+        db.payments.forEach(function (y) { if (y.paid) paid += y.cents; else pending += y.cents; });
+        var sums = $('pay-sum');
+        sums.textContent = '';
+        [['Pago', money(paid)], ['Pendente', money(pending)], ['Total', money(paid + pending)]].forEach(function (s) {
+          sums.append(h('div', { class: 'card stat' }, [h('span', { class: 'k' }, [s[0]]), h('span', { class: 'v' }, [s[1]])]));
+        });
+
+        var box = $('pay-list');
+        box.textContent = '';
+        if (!db.payments.length) {
+          box.append(h('div', { class: 'empty' }, ['Nenhum pagamento registrado. Registre o primeiro ao lado.']));
+          return;
+        }
+        db.payments.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }).forEach(function (y) {
+          var status = h('button', { class: 'chip' + (y.paid ? ' paid' : ''), type: 'button',
+            'aria-label': (y.paid ? 'Pago' : 'Pendente') + '. Alterar situação de ' + y.who,
+            onclick: function () { y.paid = !y.paid; changed(); } }, [y.paid ? 'Pago' : 'Pendente']);
+          var del = armed(h('button', { class: 'del', type: 'button', 'aria-label': 'Excluir pagamento de ' + y.who }, ['Excluir']), 'Confirmar?', function () {
+            db.payments = db.payments.filter(function (x) { return x.id !== y.id; });
+            changed();
+          });
+          box.append(h('article', { class: 'card item pay' }, [
+            h('div', { class: 'who-date' }, [h('h4', { class: 'it-title' }, [y.who]), h('p', { class: 'it-meta' }, [fmtDate(y.date)])]),
+            h('span', { class: 'amount' }, [money(y.cents)]),
+            status,
+            del
+          ]));
+        });
+      }
+
+      function renderAll() { renderStats(); renderTeam(); renderProjects(); renderDelivered(); renderPayments(); }
+
+      /* ============ Formulários ============ */
+      function need(input, msg) {
+        if (input.value.trim()) return true;
+        toast(msg); input.focus();
+        return false;
+      }
+
+      $('form-team').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!need($('t-name'), 'Informe o nome do integrante.')) return;
+        db.team.push({ id: uid(), name: str($('t-name').value, 60), role: $('t-role').value, spec: str($('t-spec').value, 80) });
+        $('t-name').value = ''; $('t-spec').value = '';
+        changed(); $('t-name').focus();
+      });
+
+      $('form-proj').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!need($('p-name'), 'Informe o nome do projeto.')) return;
+        db.projects.push({ id: uid(), name: str($('p-name').value, 80), client: str($('p-client').value, 80),
+          owner: str($('p-owner').value, 60), due: parseISO($('p-due').value) ? $('p-due').value : '', progress: 0 });
+        ['p-name', 'p-client', 'p-owner', 'p-due'].forEach(function (id) { $(id).value = ''; });
+        changed(); $('p-name').focus();
+      });
+
+      $('form-done').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!need($('d-name'), 'Informe o nome do site.')) return;
+        var raw = $('d-url').value.trim();
+        var url = safeUrl(raw);
+        if (raw && !url) { toast('O link precisa começar com http:// ou https://'); $('d-url').focus(); return; }
+        db.delivered.unshift({ id: uid(), name: str($('d-name').value, 80), client: str($('d-client').value, 80),
+          date: parseISO($('d-date').value) ? $('d-date').value : todayISO(), url: url });
+        ['d-name', 'd-client', 'd-url'].forEach(function (id) { $(id).value = ''; });
+        $('d-date').value = todayISO();
+        changed(); $('d-name').focus();
+      });
+
+      $('form-pay').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!need($('y-who'), 'Informe o integrante.')) return;
+        var v = Number($('y-val').value);
+        if ($('y-val').value === '' || !isFinite(v) || v < 0) { toast('Informe um valor válido.'); $('y-val').focus(); return; }
+        db.payments.push({ id: uid(), who: str($('y-who').value, 60), cents: Math.round(v * 100),
+          date: parseISO($('y-date').value) ? $('y-date').value : todayISO(), paid: $('y-status').value === 'paid' });
+        $('y-who').value = ''; $('y-val').value = ''; $('y-date').value = todayISO(); $('y-status').value = 'pending';
+        changed(); $('y-who').focus();
+      });
+
+      $('d-date').value = todayISO();
+      $('y-date').value = todayISO();
+
+      /* ============ Backup ============ */
+      $('backup-make').addEventListener('click', function () {
+        var box = $('backup-box');
+        box.value = JSON.stringify(db, null, 2);
+        box.focus(); box.select();
+        toast('Backup gerado. Copie o texto e guarde.');
+      });
+      armed($('backup-restore'), 'Substituir os dados?', function () {
+        var parsed;
+        try { parsed = JSON.parse($('backup-box').value); } catch (e) { toast('Backup inválido.'); return; }
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) { toast('Backup inválido.'); return; }
+        db = normalize(parsed);
+        changed();
+        toast('Dados restaurados.');
+      });
+
+      /* ============ Navegação ============ */
+      var intro = $('intro'), app = $('app'), title = $('title'), sub = $('sub'), applyBtn = $('apply');
+      var links = all('[data-route]');
+      var views = all('[data-view]');
       // A rota atual fica só na memória: ao abrir ou recarregar, sempre começa na tela inicial.
       var current = '';
 
       function show() {
         var active = views.filter(function (v) { return v.dataset.view === current; })[0];
-
         intro.hidden = !!active;
         app.hidden = !active;
-
         if (active) {
           views.forEach(function (v) { v.hidden = v !== active; });
           links.forEach(function (a) {
             var on = a.dataset.route === current;
             a.classList.toggle('on', on);
-            if (on) { a.setAttribute('aria-current', 'page'); } else { a.removeAttribute('aria-current'); }
+            if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
           });
           title.textContent = active.dataset.title;
           sub.textContent = active.dataset.sub;
         }
         window.scrollTo(0, 0);
       }
-
       function go(route) {
         if (route === current) return;
         current = route;
         show();
         try { history.pushState({ route: route }, ''); } catch (e) {}
       }
-
-      document.getElementById('enter').addEventListener('click', function () { go('painel'); });
-      document.getElementById('brand').addEventListener('click', function () { go(''); });
+      $('enter').addEventListener('click', function () { go('painel'); });
+      $('brand').addEventListener('click', function () { go(''); });
       links.forEach(function (a) {
         a.addEventListener('click', function (e) { e.preventDefault(); go(a.dataset.route); });
       });
@@ -470,7 +1008,7 @@
         show();
       });
 
-      // Estilo Dark
+      /* ============ Estilo Dark ============ */
       function syncApplyButton() {
         var on = root.classList.contains('dark');
         applyBtn.textContent = on ? 'Remover estilo Dark' : 'Aplicar estilo Dark';
@@ -483,6 +1021,7 @@
       });
 
       syncApplyButton();
+      renderAll();
       try { history.replaceState(null, ''); } catch (e) {}
       show();
     })();
